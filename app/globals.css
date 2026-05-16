@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f4eee4;
+  --bg-deep: #ebe2d2;
+  --ink: #1a1a1a;
+  --granite: #5a5a5a;
+  --bronze: #8b6f47;
+  --hairline: rgba(26, 26, 26, 0.12);
+
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "kern", "liga", "calt", "onum";
+}
+
+/* Proper German typographic refinements */
+p, li, blockquote {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+::selection {
+  background: var(--bronze);
+  color: var(--bg);
+}
+
+/* Hairline divider */
+.hairline {
+  border-color: var(--hairline);
+}
+
+/* Custom subtle cursor variant — only on devices that have a precise pointer */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-ring,
+  .cursor-ring * {
+    cursor: none;
+  }
+}
+
+/* Horizontal scroller — hide scrollbar visually but keep behavior */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* Lightbox fade */
+.lightbox-enter { opacity: 0; }
+.lightbox-enter-active { opacity: 1; transition: opacity 320ms ease; }
+.lightbox-exit { opacity: 1; }
+.lightbox-exit-active { opacity: 0; transition: opacity 280ms ease; }
+
+/* Hero cursor-following radial light */
+.hero-glow {
+  background: radial-gradient(
+    520px circle at var(--cursor-x) var(--cursor-y),
+    rgba(255, 246, 230, 0.20),
+    rgba(255, 246, 230, 0) 60%
+  );
+  transition: background 240ms linear;
+  pointer-events: none;
+}
+
+/* Down arrow line element */
+.down-arrow-line {
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, rgba(244, 238, 228, 0), rgba(244, 238, 228, 0.85));
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
